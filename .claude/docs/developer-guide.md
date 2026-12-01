@@ -1,6 +1,6 @@
 # Гайд для разработчиков
 
-Практическое руководство: как запустить проект, где что лежит и как добавлять функциональность. Правила кода по слоям — в `backend/CLAUDE.md` и `frontend/CLAUDE.md`, правила коммитов, веток и PR — в корневом `CLAUDE.md`. Архитектура — [architecture.md](architecture.md), API — [api.md](api.md), БД — [database.md](database.md).
+Практическое руководство: как запустить проект, где что лежит и как добавлять функциональность. Правила кода по слоям — в `backend/CLAUDE.md` и `frontend/CLAUDE.md`, правила веток и PR — в корневом `CLAUDE.md`, правила коммитов — в skill `commit` (`.claude/skills/commit/SKILL.md`). Архитектура — [architecture.md](architecture.md), API — [api.md](api.md), БД — [database.md](database.md).
 
 ## 1. Запуск
 
