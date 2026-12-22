@@ -1,1 +1,2 @@
 - [Контекст в корне проекта](project-context-in-root.md) — весь контекст, включая память, хранится в корне проекта
+- [Коммит settings.json](commit-claude-settings.md) — .claude/settings.json коммитить вместе с задачей
