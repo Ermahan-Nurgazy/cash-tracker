@@ -160,24 +160,6 @@ onMounted(load)
 </template>
 
 <style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.page__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.page__title {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
 .empty {
   margin: 1rem 0;
   text-align: center;

@@ -1,44 +1,210 @@
-body {
-  margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  background: var(--p-content-background);
-  color: var(--p-text-color);
-}
-
-/* Фон области контента чуть отличается от карточек */
-#app {
-  min-height: 100vh;
-  background: var(--p-surface-50);
-}
-
-.app-dark #app {
-  background: var(--p-surface-950);
-}
-
-/* Цвета графиков (проверены валидатором палитры в светлом и тёмном режимах).
-   Серия 1 — синий («Доходы», полосы), серия 2 — оранжевый («Расходы»). */
+/* Токены оформления. Тёмная тема — основная по замыслу, светлая собрана из тех же цветов. */
 :root {
-  --viz-surface: #fcfcfb;
-  --viz-text-primary: #0b0b0b;
-  --viz-text-secondary: #52514e;
-  --viz-muted: #898781;
-  --viz-grid: #e1e0d9;
-  --viz-baseline: #c3c2b7;
-  --viz-series-1: #2a78d6;
-  --viz-series-2: #eb6834;
+  --app-font: 'Montserrat Variable', system-ui, sans-serif;
+  --app-font-display: 'Unbounded Variable', 'Montserrat Variable', sans-serif;
+
+  --app-bg: #ecf3f0;
+  --app-glow: rgb(63 174 144 / 0.22);
+  --app-card: #ffffff;
+  --app-card-soft: #e4eeea;
+  --app-border: rgb(19 32 28 / 0.07);
+  --app-radius: 1.5rem;
+  --app-lime: #5f7a00;
+
+  /* Карта остатка: белый текст читается на обоих концах градиента */
+  --app-wallet-from: #1b7f67;
+  --app-wallet-to: #0f5d4c;
+  --app-wallet-ink: #ffffff;
+
+  /* Цвета графиков проверены валидатором палитры в обеих темах.
+     Серия 1 — доходы, серия 2 — расходы; slot-* — доли диаграммы категорий по порядку. */
+  --viz-surface: #ffffff;
+  --viz-text-primary: #13201c;
+  --viz-text-secondary: #475a54;
+  --viz-muted: #5f736d;
+  --viz-grid: #e3ece9;
+  --viz-baseline: #c5d5cf;
+  --viz-series-1: #12876c;
+  --viz-series-2: #6a55d9;
+  --viz-slot-1: #6a4ce2;
+  --viz-slot-2: #ec4647;
+  --viz-slot-3: #257de0;
+  --viz-slot-4: #f47230;
+  --viz-slot-5: #00b894;
+  --viz-slot-6: #f2a600;
+  --viz-slot-7: #ee7fac;
+  --viz-slot-8: #008a17;
 }
 
 :root.app-dark {
-  --viz-surface: #1a1a19;
-  --viz-text-primary: #f0efec;
-  --viz-text-secondary: #c3c2b7;
-  --viz-grid: #2c2c2a;
-  --viz-baseline: #383835;
-  --viz-series-1: #3987e5;
-  --viz-series-2: #d95926;
+  --app-bg: #121716;
+  --app-glow: rgb(47 148 121 / 0.3);
+  --app-card: #1d2825;
+  --app-card-soft: #27342f;
+  --app-border: rgb(255 255 255 / 0.06);
+  --app-lime: #dafc7f;
+
+  --viz-surface: #1d2825;
+  --viz-text-primary: #f1f5f3;
+  --viz-text-secondary: #c2cfca;
+  --viz-muted: #90a19b;
+  --viz-grid: #2b3934;
+  --viz-baseline: #3a4a45;
+  --viz-series-1: #26a386;
+  --viz-series-2: #8b78f0;
+  --viz-slot-1: #9887ef;
+  --viz-slot-2: #eb6263;
+  --viz-slot-3: #338ced;
+  --viz-slot-4: #e76624;
+  --viz-slot-5: #00a888;
+  --viz-slot-6: #d28e05;
+  --viz-slot-7: #e24d8b;
+  --viz-slot-8: #0aac23;
+}
+
+body {
+  margin: 0;
+  font-family: var(--app-font);
+  font-variant-numeric: tabular-nums;
+  background: var(--app-bg);
+  color: var(--p-text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Мягкое бирюзовое свечение по краям тёмного фона */
+#app {
+  min-height: 100vh;
+  background:
+    radial-gradient(55rem 45rem at 100% 0%, var(--app-glow), transparent 70%),
+    radial-gradient(40rem 40rem at 0% 70%, var(--app-glow), transparent 70%);
+}
+
+/* --- Общие блоки страниц --- */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.page__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.muted {
+  margin: 0;
+  color: var(--p-text-muted-color);
+}
+
+a {
+  color: var(--p-primary-color);
+}
+
+/* --- Уточнения компонентов PrimeVue --- */
+
+.p-button-label {
+  font-weight: 500;
+}
+
+/* Переключатели — отдельные «таблетки», а не склеенные сегменты */
+.p-selectbutton {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.p-selectbutton .p-togglebutton {
+  padding: 0.5rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-card-soft);
+}
+
+.p-selectbutton .p-togglebutton-content {
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.p-selectbutton .p-togglebutton.p-togglebutton-checked {
+  background: var(--p-primary-color);
+  color: var(--p-primary-contrast-color);
+}
+
+.p-datatable {
+  overflow: hidden;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr,
+.p-datatable .p-paginator {
+  background: transparent;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+}
+
+.p-datatable .p-datatable-column-title {
+  font-weight: 500;
+}
+
+.p-datatable .p-datatable-tbody > tr:last-child > td {
+  border-bottom-color: transparent;
+}
+
+.p-dialog {
+  border-radius: var(--app-radius);
+}
+
+.p-message {
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }

@@ -19,11 +19,11 @@ onMounted(() => void store.load())
 </script>
 
 <template>
-  <section class="card" aria-labelledby="recent">
-    <div class="card__head">
-      <h2 id="recent" class="card__title">Последние операции</h2>
-      <RouterLink :to="{ name: 'transactions' }" class="card__link" data-test="all-transactions">
-        Все операции <i class="pi pi-arrow-right" />
+  <section aria-labelledby="recent">
+    <div class="panel__head">
+      <h2 id="recent" class="panel__title">Последние операции</h2>
+      <RouterLink :to="{ name: 'transactions' }" class="all" data-test="all-transactions">
+        Все операции <i class="pi pi-angle-right" />
       </RouterLink>
     </div>
 
@@ -33,6 +33,7 @@ onMounted(() => void store.load())
       <Button label="Повторить" text size="small" @click="store.setPage(1)" />
     </Message>
 
+    <!-- Узкая колонка: одна ячейка на операцию вместо пяти столбцов -->
     <DataTable
       v-else
       :value="store.items"
@@ -43,43 +44,37 @@ onMounted(() => void store.load())
       :total-records="store.total"
       :first="(store.page - 1) * RECENT_PER_PAGE"
       :loading="store.loading"
-      responsive-layout="scroll"
+      :show-headers="false"
+      paginator-template="PrevPageLink CurrentPageReport NextPageLink"
+      current-page-report-template="{currentPage} из {totalPages}"
+      class="recent"
       data-test="recent"
       @page="onPage"
     >
       <template #empty>
-        <p class="empty" data-test="recent-empty">Операций пока нет.</p>
+        <p class="muted" data-test="recent-empty">Операций пока нет.</p>
       </template>
 
-      <Column header="Дата">
-        <template #body="{ data }: { data: Transaction }">{{
-          formatDate(data.occurred_at)
-        }}</template>
-      </Column>
-      <Column header="Категория">
+      <Column>
         <template #body="{ data }: { data: Transaction }">
-          <span class="category">
-            <i
-              class="category__dot"
-              :style="{ background: data.category.color ?? 'var(--p-surface-400)' }"
-            />
-            {{ data.category.name }}
-          </span>
-        </template>
-      </Column>
-      <Column header="Счёт">
-        <template #body="{ data }: { data: Transaction }">{{ data.account.name }}</template>
-      </Column>
-      <Column header="Заметка">
-        <template #body="{ data }: { data: Transaction }">
-          <span class="note">{{ data.note }}</span>
-        </template>
-      </Column>
-      <Column header="Сумма" header-class="text-right" body-class="text-right">
-        <template #body="{ data }: { data: Transaction }">
-          <span :class="data.type === 'income' ? 'amount amount--income' : 'amount'">
-            {{ formatMoney(data.amount, data.account.currency, data.type) }}
-          </span>
+          <div class="op">
+            <span
+              class="op__icon"
+              :style="{ '--category': data.category.color ?? 'var(--p-surface-400)' }"
+            >
+              <i :class="['pi', data.category.icon ?? 'pi-tag']" />
+            </span>
+            <span class="op__text">
+              <span class="op__name">{{ data.category.name }}</span>
+              <span class="op__meta"
+                >{{ formatDate(data.occurred_at) }}, {{ data.account.name }}</span
+              >
+              <span v-if="data.note" class="op__meta">{{ data.note }}</span>
+            </span>
+            <span :class="['op__amount', { 'op__amount--income': data.type === 'income' }]">
+              {{ formatMoney(data.amount, data.account.currency, data.type) }}
+            </span>
+          </div>
         </template>
       </Column>
     </DataTable>
@@ -87,81 +82,84 @@ onMounted(() => void store.load())
 </template>
 
 <style scoped>
-.card {
-  padding: 1rem;
-  border: 1px solid var(--p-content-border-color);
-  border-radius: var(--p-content-border-radius);
-  background: var(--p-content-background);
-}
-
-.card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.card__title {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-.card__link {
+.all {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  color: var(--p-primary-color);
+  gap: 0.25rem;
+  color: var(--p-text-muted-color);
+  font-size: 0.8125rem;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.card__link:hover {
-  text-decoration: underline;
+.all:hover {
+  color: var(--p-text-color);
 }
 
-.empty {
-  margin: 1rem 0;
-  text-align: center;
-  color: var(--p-text-muted-color);
+.recent {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-.category {
-  display: inline-flex;
+.recent :deep(table) {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.recent :deep(.p-datatable-tbody > tr > td) {
+  padding: 0.5rem 0;
+  border: 0;
+}
+
+.op {
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
-.category__dot {
-  width: 0.75rem;
-  height: 0.75rem;
+.op__icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
   border-radius: 50%;
+  background: color-mix(in srgb, var(--category) 30%, transparent);
 }
 
-.note {
-  display: inline-block;
-  max-width: 18rem;
+.op__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.op__meta {
+  color: var(--p-text-muted-color);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.op__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  vertical-align: bottom;
-  color: var(--p-text-muted-color);
 }
 
-.amount {
-  font-variant-numeric: tabular-nums;
+.op__name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.op__amount {
+  font-size: 0.875rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.amount--income {
-  color: var(--p-green-500);
-}
-
-:deep(.text-right) {
-  text-align: right;
-}
-
-:deep(.text-right .p-datatable-column-header-content) {
-  justify-content: flex-end;
+.op__amount--income {
+  color: var(--p-primary-color);
 }
 </style>

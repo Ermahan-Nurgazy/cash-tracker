@@ -19,6 +19,8 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "@primeuix/themes": "^1.0.0",
     "axios": "^1.7.9",
     "chart.js": "^4.4.7",
