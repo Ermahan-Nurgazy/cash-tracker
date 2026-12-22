@@ -100,8 +100,9 @@ frontend/src/
   router/          маршруты и guard
   layouts/         AppLayout.vue (каркас с меню), nav.ts (пункты меню)
   views/           страницы (*View.vue)
-  components/      диалоги форм, график, форма входа, меню пользователя
+  components/      диалоги форм, график и диаграмма категорий, форма входа, меню пользователя, знак приложения
   utils/           format, months, dashboard, charts, palette, download
+  theme/preset.ts  тема PrimeVue (цвета, скругления); токены и общие стили — assets/main.css
   types/api.ts     типы контракта API
   test/setup.ts    общая настройка Vitest
 ```

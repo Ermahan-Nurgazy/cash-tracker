@@ -146,13 +146,17 @@ onMounted(() => {
       {{ categoriesError }}
     </Message>
 
-    <p v-if="categories.loaded && !hasExpenseCategories" class="muted" data-test="no-categories">
+    <p
+      v-if="categories.loaded && !hasExpenseCategories"
+      class="muted blank"
+      data-test="no-categories"
+    >
       Чтобы задать бюджет, сначала создайте категорию расходов.
     </p>
 
     <p
       v-else-if="!store.loading && !store.error && store.items.length === 0"
-      class="muted"
+      class="muted blank"
       data-test="empty"
     >
       На этот месяц бюджетов нет.
@@ -235,24 +239,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.page__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.page__title {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
 .months {
   display: flex;
   align-items: center;
@@ -264,16 +250,15 @@ onMounted(() => {
   text-align: center;
 }
 
-.muted {
+.blank {
   margin: 1rem 0;
   text-align: center;
-  color: var(--p-text-muted-color);
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -282,11 +267,11 @@ onMounted(() => {
 .item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--p-content-border-color);
-  border-radius: var(--p-content-border-radius, 0.5rem);
-  background: var(--p-content-background);
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
 }
 
 .item__head {
@@ -323,24 +308,24 @@ onMounted(() => {
 }
 
 .status--warning {
-  color: var(--p-orange-600);
+  color: var(--p-orange-500);
 }
 
 .status--exceeded {
-  color: var(--p-red-600);
+  color: var(--p-red-500);
 }
 
 .track {
-  height: 0.5rem;
+  height: 0.75rem;
   overflow: hidden;
-  border-radius: 0.25rem;
+  border-radius: 999px;
   background: var(--viz-grid, var(--p-surface-200));
 }
 
 .fill {
   display: block;
   height: 100%;
-  border-radius: 0.25rem;
+  border-radius: 999px;
   background: var(--viz-series-1, var(--p-primary-color));
 }
 

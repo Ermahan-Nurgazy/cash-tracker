@@ -37,6 +37,7 @@ function render() {
   if (!canvas.value || !root.value) return
 
   chart?.destroy()
+  Chart.defaults.font.family = getComputedStyle(root.value).fontFamily
   chart = new Chart(canvas.value, buildMonthlyChartConfig(props.rows, props.currency, readColors()))
 }
 
@@ -60,6 +61,7 @@ watch(
 <style scoped>
 .chart {
   position: relative;
-  height: 18rem;
+  height: 16rem;
+  font-family: var(--app-font);
 }
 </style>

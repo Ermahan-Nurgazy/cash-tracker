@@ -389,19 +389,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.page__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .page__actions {
   display: flex;
   flex-wrap: wrap;
@@ -409,13 +396,12 @@ onMounted(() => {
   gap: 0.5rem;
 }
 
-.page__title {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
 .filters {
   display: flex;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
   flex-wrap: wrap;
   gap: 0.5rem;
 }
@@ -459,7 +445,7 @@ onMounted(() => {
 }
 
 .amount--income {
-  color: var(--p-green-500);
+  color: var(--p-primary-color);
 }
 
 :deep(.text-right) {

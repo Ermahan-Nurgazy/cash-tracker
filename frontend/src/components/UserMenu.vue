@@ -99,7 +99,7 @@ async function logout() {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
   border: 0;
   border-radius: 2rem;
   background: transparent;
@@ -117,6 +117,11 @@ async function logout() {
   outline-offset: 2px;
 }
 
+.user-menu__trigger .user-menu__avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
 .user-menu__avatar {
   background: var(--p-primary-color);
   color: var(--p-primary-contrast-color);
@@ -130,7 +135,8 @@ async function logout() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--p-text-muted-color);
+  color: var(--p-text-color);
+  font-weight: 500;
 }
 
 .user-menu__caret {

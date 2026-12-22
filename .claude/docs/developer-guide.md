@@ -78,7 +78,7 @@ docker compose exec node npx prettier --check .
 1. **Типы** в `src/types/api.ts` — по контракту API.
 2. **API-функции** в `src/api/<сущность>.ts` через `http` (не вызывайте axios из компонентов). Тест в `src/api/__tests__/`.
 3. **Хранилище** `src/stores/<сущность>.ts` (Pinia, setup-стиль): список, `loading`, `error`, действия, `reset()`. Подключите `reset()` в `auth.reset()` — данные прежнего пользователя не должны остаться после выхода. Для запросов, которые можно перебить (смена фильтра), используйте счётчик запроса, как в `dashboard`.
-4. **Компоненты.** Страница `views/ThingView.vue`, формы — `components/ThingFormDialog.vue`. Только `<script setup lang="ts">`, без `any`, UI из PrimeVue и токенов темы (`var(--p-...)`), без жёстких цветов (есть светлая и тёмная темы), `<style scoped>`.
+4. **Компоненты.** Страница `views/ThingView.vue`, формы — `components/ThingFormDialog.vue`. Только `<script setup lang="ts">`, без `any`, UI из PrimeVue и токенов темы (`var(--p-...)`), без жёстких цветов (есть светлая и тёмная темы), `<style scoped>`. Общие блоки страниц (`page`, `panel`, `muted`) и токены `--app-*` — в `assets/main.css`, не дублируйте их в компонентах.
 5. **Ошибки.** Разбор через `toApiError`: 422 — под полями формы (`errors`), остальное — сообщением в форме.
 6. **Маршрут** в `router/index.ts` с `meta.title` и (для приватных страниц) под родителем с `requiresAuth`; пункт меню в `layouts/nav.ts`.
 7. **Форматирование.** Суммы и даты — только через `utils/format.ts`; месяцы — `utils/months.ts`.

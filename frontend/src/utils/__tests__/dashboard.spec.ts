@@ -180,7 +180,8 @@ describe('динамика', () => {
     expect(config.data.labels).toHaveLength(3)
     expect(config.data.datasets.map((d) => d.label)).toEqual(['Доходы', 'Расходы'])
     expect(config.data.datasets[0]?.data).toEqual([0, 0, 5000])
-    expect(config.data.datasets[1]?.backgroundColor).toBe('#eb6834')
+    // Заливка задана по столбцам; без canvas штриховки нет, цвет серии сплошной
+    expect(config.data.datasets[1]?.backgroundColor).toEqual(['#eb6834', '#eb6834', '#eb6834'])
     expect(config.options?.plugins?.legend?.display).toBe(false)
 
     const label = config.options?.plugins?.tooltip?.callbacks?.label as (ctx: unknown) => string

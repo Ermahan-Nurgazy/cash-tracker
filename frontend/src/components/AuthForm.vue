@@ -7,6 +7,7 @@ import Password from 'primevue/password'
 import { computed, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { toApiError } from '@/api/errors'
+import BrandMark from '@/components/BrandMark.vue'
 import type { Credentials } from '@/types/api'
 
 const props = defineProps<{
@@ -68,6 +69,9 @@ async function onSubmit() {
 <template>
   <main class="auth">
     <Card class="auth__card">
+      <template #header>
+        <BrandMark class="auth__mark" />
+      </template>
       <template #title>{{ isRegister ? 'Регистрация' : 'Вход' }}</template>
       <template #subtitle>Трекер расходов</template>
       <template #content>
@@ -156,7 +160,17 @@ async function onSubmit() {
 
 .auth__card {
   width: 100%;
-  max-width: 24rem;
+  max-width: 26rem;
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 2rem;
+  background: var(--app-card);
+}
+
+.auth__mark {
+  width: 3rem;
+  height: 3rem;
+  margin: 1.25rem 0 0 1.25rem;
 }
 
 .auth__form {

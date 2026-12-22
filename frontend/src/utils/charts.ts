@@ -25,6 +25,25 @@ export function compactNumber(value: number): string {
   )
 }
 
+/** Диагональная штриховка цветом серии; без canvas (тесты) остаётся сплошная заливка */
+function hatch(color: string): CanvasPattern | string {
+  const tile = document.createElement('canvas')
+  tile.width = tile.height = 6
+  const ctx = tile.getContext('2d')
+  if (!ctx) return color
+
+  ctx.strokeStyle = color
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  // Основная диагональ и два уголка, чтобы плитки стыковались без разрывов
+  for (const shift of [-6, 0, 6]) {
+    ctx.moveTo(shift, 0)
+    ctx.lineTo(shift + 6, 6)
+  }
+  ctx.stroke()
+  return ctx.createPattern(tile, 'repeat') ?? color
+}
+
 /** Столбчатый график «доходы и расходы по месяцам» одной валюты */
 export function buildMonthlyChartConfig(
   rows: MonthlyReportRow[],
@@ -32,11 +51,17 @@ export function buildMonthlyChartConfig(
   colors: ChartColors,
 ): ChartConfiguration<'bar'> {
   const bar = {
-    // Столбец тоньше 24px, скруглён только с вершины: основание лежит на оси
-    maxBarThickness: 24,
-    borderRadius: 4,
-    borderSkipped: 'bottom' as const,
-    borderWidth: 0,
+    // Столбцы-«капсулы»
+    maxBarThickness: 20,
+    borderRadius: 999,
+    borderSkipped: false as const,
+    borderWidth: 1,
+  }
+
+  // Выбранный (последний) месяц залит сплошным, предыдущие заштрихованы
+  const fills = (color: string) => {
+    const pattern = hatch(color)
+    return rows.map((_, index) => (index === rows.length - 1 ? color : pattern))
   }
 
   return {
@@ -48,13 +73,15 @@ export function buildMonthlyChartConfig(
           ...bar,
           label: INCOME_LABEL,
           data: rows.map((row) => Number(row.income)),
-          backgroundColor: colors.income,
+          backgroundColor: fills(colors.income),
+          borderColor: colors.income,
         },
         {
           ...bar,
           label: EXPENSE_LABEL,
           data: rows.map((row) => Number(row.expense)),
-          backgroundColor: colors.expense,
+          backgroundColor: fills(colors.expense),
+          borderColor: colors.expense,
         },
       ],
     },
@@ -73,7 +100,8 @@ export function buildMonthlyChartConfig(
           bodyColor: colors.textSecondary,
           borderColor: colors.grid,
           borderWidth: 1,
-          padding: 10,
+          padding: 12,
+          cornerRadius: 12,
           callbacks: {
             title: (items) => rows[items[0]?.dataIndex ?? 0]?.month ?? '',
             label: (item) =>

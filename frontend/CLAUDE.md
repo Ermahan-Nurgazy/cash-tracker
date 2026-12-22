@@ -9,6 +9,7 @@ src/
   api/          axios-клиент (http.ts) и функции по сущностям, разбор ошибок (errors.ts)
   components/   диалоги форм, график, форма входа
   layouts/      каркас приложения с меню
+  theme/        тема PrimeVue (preset.ts); токены и общие стили — assets/main.css
   router/       маршруты и guard (защита страниц, redirect после входа)
   stores/       Pinia: auth, theme, accounts, categories, transactions, dashboard, budgets
   types/        типы ответов и запросов API (api.ts)
