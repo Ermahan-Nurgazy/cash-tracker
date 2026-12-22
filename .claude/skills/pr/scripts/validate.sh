@@ -1,20 +1,36 @@
 #!/bin/bash
+# Проверяет готовность текущей ветки к PR и выводит коммиты и список файлов.
+# Аргумент: целевая ветка (по умолчанию main).
 
+base=${1:-main}
 branch=$(git branch --show-current)
 
-# Нельзя создавать PR из main или develop
-if [ "$branch" = "main" ] || [ "$branch" = "develop" ]; then
-  echo "ERROR: нельзя создавать PR из ветки '$branch'"
-  echo "Создай feature ветку: git checkout -b feature/название"
+if [ -z "$branch" ] || [ "$branch" = "main" ] || [ "$branch" = "$base" ]; then
+  echo "ERROR: нельзя создать PR из ветки '$branch' в '$base'"
   exit 1
 fi
 
-# Проверяем что есть коммиты отличные от main
-commits=$(git log main..HEAD --oneline 2>/dev/null | wc -l)
+if ! git fetch --quiet origin "$base"; then
+  echo "ERROR: не удалось получить ветку '$base' из origin"
+  exit 1
+fi
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "ERROR: есть незакоммиченные изменения"
+  git status --short
+  exit 1
+fi
+
+commits=$(git rev-list --count "origin/$base..HEAD")
 if [ "$commits" -eq 0 ]; then
-  echo "ERROR: нет коммитов отличных от main"
-  echo "Сделай хотя бы один коммит перед созданием PR"
+  echo "ERROR: нет коммитов относительно origin/$base"
   exit 1
 fi
 
-echo "OK: ветка '$branch' готова к PR ($commits коммитов)"
+echo "OK: ветка '$branch' готова к PR в '$base' (коммитов: $commits)"
+echo
+echo "Коммиты:"
+git log "origin/$base..HEAD" --oneline
+echo
+echo "Изменённые файлы:"
+git diff --stat "origin/$base...HEAD"
