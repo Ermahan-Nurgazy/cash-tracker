@@ -54,6 +54,14 @@ docker compose exec node npx prettier --check .
 5. Выполненные шаги отмечаются в `.claude/plans/cash-tracker-plan.md`.
 6. При добавлении функциональности проверьте и актуализируйте документы в `.claude/docs/`.
 
+### Хуки Claude Code
+
+Подключены в `.claude/settings.json`, скрипты лежат в `.claude/hooks/`. Нужны `bash` и `jq`.
+
+| Событие | Скрипт | Что делает |
+|---|---|---|
+| `PreToolUse` (`Edit`, `Write`) | `protect-files.sh` | Блокирует правку `.env*` (кроме `.env.example`), `backend/composer.lock` и `frontend/package-lock.json` |
+
 ## 4. Рецепт: новый ресурс в бэкенде (на примере сущности `Thing`)
 
 1. **Миграция.** `docker compose exec php php yii migrate/create create_thing_table`. Таблица с `user_id` (FK на `user`, CASCADE), ограничениями (`unique`, `CHECK`), индексами, обязательным `safeDown`. Примените к основной и тестовой БД.
