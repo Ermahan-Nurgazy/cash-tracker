@@ -61,6 +61,7 @@ docker compose exec node npx prettier --check .
 | Событие | Скрипт | Что делает |
 |---|---|---|
 | `PreToolUse` (`Edit`, `Write`) | `protect-files.sh` | Блокирует правку `.env*` (кроме `.env.example`), `backend/composer.lock` и `frontend/package-lock.json` |
+| `PostToolUse` (`Edit`, `Write`) | `lint.sh` | Запускает Prettier и ESLint с исправлением для изменённых `.ts` и `.vue` из `frontend/`; контейнер `node` должен быть запущен |
 
 ## 4. Рецепт: новый ресурс в бэкенде (на примере сущности `Thing`)
 
