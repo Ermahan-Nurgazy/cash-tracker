@@ -62,6 +62,7 @@ docker compose exec node npx prettier --check .
 |---|---|---|
 | `PreToolUse` (`Edit`, `Write`) | `protect-files.sh` | Блокирует правку `.env*` (кроме `.env.example`), `backend/composer.lock` и `frontend/package-lock.json` |
 | `PostToolUse` (`Edit`, `Write`) | `lint.sh` | Запускает Prettier и ESLint с исправлением для изменённых `.ts` и `.vue` из `frontend/`; контейнер `node` должен быть запущен |
+| `Notification` | `notify.sh` → `notify.ps1` | Только Windows: если окно с диалогом неактивно, показывает карточку «ждёт ответа». `notify.ps1` сохраняется в UTF-8 с BOM |
 
 ## 4. Рецепт: новый ресурс в бэкенде (на примере сущности `Thing`)
 
