@@ -152,9 +152,13 @@ a {
   border: 0;
   border-radius: 999px;
   background: var(--app-card-soft);
+  color: var(--p-text-color);
 }
 
-.p-selectbutton .p-togglebutton-content {
+/* У выбранной кнопки PrimeVue красит content своим фоном: без второго селектора он перекрывает
+   акцентный фон «таблетки», и подпись сливается с ним. */
+.p-selectbutton .p-togglebutton-content,
+.p-selectbutton .p-togglebutton.p-togglebutton-checked .p-togglebutton-content {
   padding: 0.125rem 0.75rem;
   border-radius: 999px;
   background: transparent;

@@ -62,5 +62,19 @@ services:
     depends_on:
       - nginx
 
+  dbhub:
+    image: bytebase/dbhub:latest
+    ports:
+      - "8081:8081"
+    command:
+      - --transport
+      - http
+      - --port
+      - "8081"
+      - --dsn
+      - "postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=disable"
+    depends_on:
+      - postgres
+
 volumes:
   pgdata:
