@@ -1,6 +1,6 @@
 # Гайд для разработчиков
 
-Практическое руководство: как запустить проект, где что лежит и как добавлять функциональность. Правила кода по слоям — в `backend/CLAUDE.md` и `frontend/CLAUDE.md`, правила веток и PR — в корневом `CLAUDE.md`, правила коммитов — в skill `commit` (`.claude/skills/commit/SKILL.md`). Краткий отчёт о сделанном за вчера для стендапа формирует команда `/standup` (`.claude/skills/standup/SKILL.md`, вызывается только вручную). Pull request из текущей ветки создаёт команда `/pr "<название PR>" [целевая ветка]` (по умолчанию `main`; `.claude/skills/pr/SKILL.md`, вызывается только вручную). Архитектура — [architecture.md](architecture.md), API — [api.md](api.md), БД — [database.md](database.md).
+Практическое руководство: как запустить проект, где что лежит и как добавлять функциональность. Правила кода по слоям — в `backend/CLAUDE.md` и `frontend/CLAUDE.md`, правила веток и PR — в корневом `CLAUDE.md`, правила коммитов — в skill `commit` (`.claude/skills/commit/SKILL.md`). Краткий отчёт о сделанном за вчера для стендапа формирует команда `/standup` (`.claude/skills/standup/SKILL.md`, вызывается только вручную). Pull request из текущей ветки создаёт команда `/pr "<название PR>" [целевая ветка]` (по умолчанию `main`; `.claude/skills/pr/SKILL.md`, вызывается только вручную). Вёрстку после изменений фронтенда на desktop и mobile проверяет skill `check-layout` через Playwright MCP (`.claude/skills/check-layout/SKILL.md`). Архитектура — [architecture.md](architecture.md), API — [api.md](api.md), БД — [database.md](database.md).
 
 ## 1. Запуск
 
@@ -24,6 +24,17 @@ docker compose exec php php yii seed --transactions    # демо-данные: 
 Остановка: `docker compose down` (БД сохраняется), `docker compose down -v` (БД удаляется).
 
 Логи: `docker compose logs -f php nginx node`. Логи Yii (error, warning) — в `backend/runtime/logs/`.
+
+### MCP-серверы для Claude Code
+
+Подключаются из `.mcp.json` в корне репозитория.
+
+| Сервер | Зачем | Как работает |
+|---|---|---|
+| `playwright` | управление браузером, проверка вёрстки (skill `check-layout`) | `npx @playwright/mcp` на хосте, нужен Node.js; снимки — в `.playwright-mcp/` |
+| `dbhub` | SQL-запросы и поиск объектов в базе проекта | сервис `dbhub` из `docker-compose.yml`, http://localhost:8081/mcp; подключение берётся из `.env` |
+
+`dbhub` работает без авторизации и с правами пользователя приложения — только для локальной разработки.
 
 ## 2. Проверки
 
